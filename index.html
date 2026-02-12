@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Cake Section */
+        .cake-section {
+            transition: opacity 0.5s ease;
+        }
+
+        .cake-section.hidden {
+            opacity: 0;
+            pointer-events: none;
+            position: absolute;
+        }
+
+        .instruction {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 130px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .cake {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .cake-layer {
+            position: absolute;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to right, #ff6b9d, #ffa07a);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .layer1 { bottom: 0; }
+        .layer2 { bottom: 80px; width: 90%; left: 5%; }
+        .layer3 { bottom: 160px; width: 80%; left: 10%; }
+
+        .frosting {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            background: white;
+            border-radius: 50%;
+            top: -7px;
+        }
+
+        .candles {
+            position: absolute;
+            top: -80px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 40px;
+        }
+
+        .candle {
+            width: 15px;
+            height: 60px;
+            background: linear-gradient(to bottom, #fff59d, #ffeb3b);
+            border-radius: 3px;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 25px;
+            background: radial-gradient(circle, #ffeb3b 0%, #ff9800 50%, #ff5722 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.1) translateY(-2px); }
+        }
+
+        /* Birthday Message Section */
+        .message-section {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        .message-section.show {
+            display: block;
+        }
+
+        .message-section.fade-out {
+            animation: fadeOut 3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        .birthday-message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .birthday-message h1 {
+            font-size: 48px;
+            color: #667eea;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .birthday-message p {
+            font-size: 24px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Images Section */
+        .images-section {
+            display: none;
+        }
+
+        .images-section.show {
+            display: block;
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .images-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .image-box {
+            width: 280px;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-box:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .placeholder-text {
+            color: #999;
+            font-size: 16px;
+            padding: 20px;
+        }
+
+        /* Final Message Section */
+        .final-message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .blessing {
+            font-size: 22px;
+            color: #667eea;
+            margin-bottom: 20px;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        .message {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .punchline {
+            font-size: 20px;
+            color: #ff6b9d;
+            font-style: italic;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b9d;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .instruction { font-size: 18px; }
+            .birthday-message h1 { font-size: 36px; }
+            .birthday-message { padding: 30px; }
+            .image-box { width: 250px; height: 250px; }
+            .final-message { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cake Section -->
+        <div class="cake-section" id="cakeSection">
+            <h2 class="instruction">🎂 Blow the candles to reveal your surprise! 🎂</h2>
+            <div class="cake">
+                <div class="candles">
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+                <div class="cake-layer layer3">
+                    <div class="frosting"></div>
+                </div>
+                <div class="cake-layer layer2">
+                    <div class="frosting"></div>
+                </div>
+                <div class="cake-layer layer1">
+                    <div class="frosting"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Birthday Message Section -->
+        <div class="message-section" id="messageSection">
+            <div class="birthday-message">
+                <h1>🎉 HAPPY BIRTHDAY SRAVANI! 🎉</h1>
+                <p>Wishing you the most amazing day filled with joy, laughter, and unforgettable moments!</p>
+            </div>
+        </div>
+
+        <!-- Images Section -->
+        <div class="images-section" id="imagesSection">
+            <div class="images-container">
+                <div class="image-box">
+                    <img src="src/img1.jpg" alt="Memory 1" onerror="this.parentElement.innerHTML='<div class=placeholder-text>Add your first image here<br>(image1.jpg)</div>'">
+                </div>
+                <div class="image-box">
+                    <img src="src/img2.jpg" alt="Memory 2" onerror="this.parentElement.innerHTML='<div class=placeholder-text>Add your second image here<br>(image2.jpg)</div>'">
+                </div>
+                <div class="image-box">
+                    <img src="src/img3.jpg" alt="Memory 3" onerror="this.parentElement.innerHTML='<div class=placeholder-text>Add your third image here<br>(image3.jpg)</div>'">
+                </div>
+            </div>
+
+            <!-- Final Message -->
+            <div class="final-message">
+                <div class="blessing">
+                    ✨ May this year bring you endless blessings, success in everything you do, and all the happiness your heart can hold! ✨
+                </div>
+                <div class="message">
+                    You deserve all the wonderful things life has to offer. Thank you for being such an amazing friend. Here's to another year of incredible memories together!
+                </div>
+                <div class="punchline">
+                    🎈 Ni kosam cheppali ante ......... kunchum tingari and beautiful 😄 🎈
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Element -->
+    <audio id="birthdayMusic" loop>
+        <source src="src/bgmusic.mp3" type="audio/mpeg">
+        <source src="birthday-music.ogg" type="audio/ogg">
+    </audio>
+
+    <script>
+        let blowDetected = false;
+        const music = document.getElementById('birthdayMusic');
+
+        // Detect blow through microphone
+        async function detectBlow() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const audioContext = new AudioContext();
+                const analyser = audioContext.createAnalyser();
+                const microphone = audioContext.createMediaStreamSource(stream);
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                analyser.smoothingTimeConstant = 0.8;
+                analyser.fftSize = 2048;
+
+                microphone.connect(analyser);
+
+                function checkVolume() {
+                    analyser.getByteFrequencyData(dataArray);
+                    const average = dataArray.reduce((a, b) => a + b) / dataArray.length;
+                    
+                    if (average > 30 && !blowDetected) {
+                        blowDetected = true;
+                        blowCandles();
+                        stream.getTracks().forEach(track => track.stop());
+                    } else if (!blowDetected) {
+                        requestAnimationFrame(checkVolume);
+                    }
+                }
+
+                checkVolume();
+            } catch (err) {
+                console.log('Microphone access denied. Click the cake instead!');
+                // Fallback to click
+                document.getElementById('cakeSection').addEventListener('click', blowCandles);
+            }
+        }
+
+        // Function to play music with fade-in effect
+        function playMusic() {
+            music.volume = 0;
+            music.play().then(() => {
+                // Fade in the music
+                let volume = 0;
+                const fadeIn = setInterval(() => {
+                    if (volume < 0.5) {
+                        volume += 0.05;
+                        music.volume = Math.min(volume, 0.5);
+                    } else {
+                        clearInterval(fadeIn);
+                    }
+                }, 100);
+            }).catch(err => {
+                console.log('Music autoplay prevented. User interaction needed.');
+            });
+        }
+
+        function blowCandles() {
+            if (blowDetected && document.getElementById('cakeSection').classList.contains('hidden')) return;
+            
+            blowDetected = true;
+            
+            // Remove flames
+            const flames = document.querySelectorAll('.flame');
+            flames.forEach(flame => {
+                flame.style.animation = 'none';
+                flame.style.opacity = '0';
+            });
+
+            // Create confetti
+            createConfetti();
+
+            // Start playing music
+            playMusic();
+
+            // Hide cake section
+            setTimeout(() => {
+                document.getElementById('cakeSection').classList.add('hidden');
+                
+                // Show birthday message
+                const messageSection = document.getElementById('messageSection');
+                messageSection.classList.add('show');
+
+                // Fade out message after 3 seconds and show images
+                setTimeout(() => {
+                    messageSection.classList.add('fade-out');
+                    
+                    setTimeout(() => {
+                        messageSection.style.display = 'none';
+                        document.getElementById('imagesSection').classList.add('show');
+                    }, 3000);
+                }, 3000);
+            }, 1000);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b9d', '#ffa07a', '#667eea', '#764ba2', '#ffeb3b', '#4CAF50'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Start blow detection on page load
+        window.addEventListener('load', () => {
+            detectBlow();
+            // Also add click fallback
+            document.getElementById('cakeSection').addEventListener('click', blowCandles);
+        });
+    </script>
+</body>
+</html>
